@@ -1,7 +1,6 @@
 import charisFoundationImage from '../assets/images/Charis Foundation.png';
 import reactImage from '../assets/images/React.jpg';
 import mondoImage from '../assets/images/mondo.jpg';
-import image2378 from '../assets/images/5942964797898952378_109.jpg';
 import image2379 from '../assets/images/5942964797898952379_121.jpg';
 import image2380 from '../assets/images/5942964797898952380_120.jpg';
 import image2381 from '../assets/images/5942964797898952381_120.jpg';
@@ -9,7 +8,7 @@ import image2382 from '../assets/images/5942964797898952382_120.jpg';
 import image2383 from '../assets/images/5942964797898952383_120.jpg';
 import image2384 from '../assets/images/5942964797898952384_120.jpg';
 import image2385 from '../assets/images/5942964797898952385_120.jpg';
-import image2386 from '../assets/images/5942964797898952386_120.jpg';
+import MySQL from '../assets/images/MySQL.jpg';
 
 export const STATS = [
   { value: '3+', label: 'Years Experience' },
@@ -65,14 +64,12 @@ export const EXPERIENCES = [
 export const SKILLS = [
   { name: 'React', image: reactImage },
   { name: 'Vue.js', image: image2380 },
-  { name: 'Native', image: reactImage },
+  { name: 'Flutter', image: image2381 },
   { name: 'Node.js', image: image2379 },
-  { name: 'Flask', image: image2378 },
-  { name: 'Django', image: image2386 },
+  { name: 'Laravel', image: image2384 },
+  { name: 'MySQL', image: MySQL },
   { name: 'Postgres', image: image2385 },
   { name: 'MongoDB', image: mondoImage },
-  { name: 'Laravel', image: image2384 },
-  { name: 'Flutter', image: image2381 },
   { name: 'AWS Cloud', image: image2382 },
   { name: 'Docker', image: image2383 },
 ];
