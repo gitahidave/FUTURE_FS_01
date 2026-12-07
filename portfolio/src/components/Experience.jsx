@@ -2,7 +2,7 @@ import { EXPERIENCES } from '../data/portfolioData';
 import { useFadeUp } from '../hooks/useFadeUp';
 
 function ExperienceRow({ item, index }) {
-  const [rowRef, fadeClass] = useFadeUp();
+  const { ref: rowRef, className: fadeClass } = useFadeUp();
 
   return (
     <div
@@ -40,7 +40,7 @@ function ExperienceRow({ item, index }) {
 }
 
 export default function Experience() {
-  const [titleRef, titleFadeClass] = useFadeUp();
+  const { ref: titleRef, className: titleFadeClass } = useFadeUp();
 
   return (
     <section id="experience" className="py-32 px-8 border-t border-white/10">

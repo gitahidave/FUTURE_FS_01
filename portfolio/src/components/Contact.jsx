@@ -4,8 +4,8 @@ import { useFadeUp } from '../hooks/useFadeUp';
 
 export default function Contact() {
   const formRef = useRef(null);
-  const [leftRef, leftFadeClass] = useFadeUp();
-  const [rightRef, rightFadeClass] = useFadeUp();
+  const { ref: leftRef, className: leftFadeClass } = useFadeUp();
+  const { ref: rightRef, className: rightFadeClass } = useFadeUp();
 
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });

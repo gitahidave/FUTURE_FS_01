@@ -2,7 +2,7 @@ import { SKILLS } from '../data/portfolioData';
 import { useFadeUp } from '../hooks/useFadeUp';
 
 function SkillCard({ skill, index }) {
-  const [cardRef, fadeClass] = useFadeUp();
+  const { ref: cardRef, className: fadeClass } = useFadeUp();
 
   return (
     <div
@@ -23,7 +23,7 @@ function SkillCard({ skill, index }) {
 }
 
 export default function Skills() {
-  const [titleRef, titleFadeClass] = useFadeUp();
+  const { ref: titleRef, className: titleFadeClass } = useFadeUp();
 
   return (
     <section

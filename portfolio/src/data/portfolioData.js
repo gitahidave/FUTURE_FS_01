@@ -1,3 +1,16 @@
+import charisFoundationImage from '../assets/images/Charis Foundation.png';
+import reactImage from '../assets/images/React.jpg';
+import mondoImage from '../assets/images/mondo.jpg';
+import image2378 from '../assets/images/5942964797898952378_109.jpg';
+import image2379 from '../assets/images/5942964797898952379_121.jpg';
+import image2380 from '../assets/images/5942964797898952380_120.jpg';
+import image2381 from '../assets/images/5942964797898952381_120.jpg';
+import image2382 from '../assets/images/5942964797898952382_120.jpg';
+import image2383 from '../assets/images/5942964797898952383_120.jpg';
+import image2384 from '../assets/images/5942964797898952384_120.jpg';
+import image2385 from '../assets/images/5942964797898952385_120.jpg';
+import image2386 from '../assets/images/5942964797898952386_120.jpg';
+
 export const STATS = [
   { value: '3+', label: 'Years Experience' },
   { value: '15+', label: 'Projects Done' },
@@ -10,7 +23,7 @@ export const PROJECTS = [
     title: 'Charis Foundation',
     description: 'Web platform built for community programs and outreach.',
     tags: ['React', 'NextJS'],
-    image: '/images/Charis Foundation.png',
+    image: charisFoundationImage,
     liveUrl: '',
     repoUrl: '',
   },
@@ -50,16 +63,16 @@ export const EXPERIENCES = [
 ];
 
 export const SKILLS = [
-  { name: 'React', image: '/images/React.jpg' },
-  { name: 'Vue.js', image: '/images/5942964797898952380_120.jpg' },
-  { name: 'Native', image: '/images/React.jpg' },
-  { name: 'Node.js', image: '/images/5942964797898952379_121.jpg' },
-  { name: 'Flask', image: '/images/5942964797898952378_109.jpg' },
-  { name: 'Django', image: '/images/5942964797898952386_120.jpg' },
-  { name: 'Postgres', image: '/images/5942964797898952385_120.jpg' },
-  { name: 'MongoDB', image: '/images/mondo.jpg' },
-  { name: 'Laravel', image: '/images/5942964797898952384_120.jpg' },
-  { name: 'Flutter', image: '/images/5942964797898952381_120.jpg' },
-  { name: 'AWS Cloud', image: '/images/5942964797898952382_120.jpg' },
-  { name: 'Docker', image: '/images/5942964797898952383_120.jpg' },
+  { name: 'React', image: reactImage },
+  { name: 'Vue.js', image: image2380 },
+  { name: 'Native', image: reactImage },
+  { name: 'Node.js', image: image2379 },
+  { name: 'Flask', image: image2378 },
+  { name: 'Django', image: image2386 },
+  { name: 'Postgres', image: image2385 },
+  { name: 'MongoDB', image: mondoImage },
+  { name: 'Laravel', image: image2384 },
+  { name: 'Flutter', image: image2381 },
+  { name: 'AWS Cloud', image: image2382 },
+  { name: 'Docker', image: image2383 },
 ];

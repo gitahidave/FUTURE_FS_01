@@ -1,4 +1,5 @@
 import { STATS } from '../data/portfolioData';
+import daveImage from '../assets/images/Dave.jpg';
 
 export default function Hero() {
   return (
@@ -8,7 +9,7 @@ export default function Hero() {
     >
       <div className="absolute top-0 right-0 w-full md:w-1/2 h-full z-0">
         <img
-          src="/images/Dave.jpg"
+          src={daveImage}
           alt="David"
           className="w-full h-full object-cover opacity-20 grayscale transition duration-700 hover:grayscale-0"
           style={{
