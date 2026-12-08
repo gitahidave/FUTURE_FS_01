@@ -6,6 +6,7 @@ import projectRoutes from './routes/projectRoutes.js';
 import experienceRoutes from './routes/experienceRoutes.js';
 import skillRoutes from './routes/skillRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import uploadRoutes from './routes/uploadRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 
 const app = express();
@@ -28,6 +29,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/experience', experienceRoutes);
 app.use('/api/skills', skillRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/uploads', uploadRoutes);
 app.use('/api/contact', contactRoutes);
 
 app.listen(PORT, () => {

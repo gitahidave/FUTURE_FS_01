@@ -12,7 +12,7 @@ const COLLECTIONS = [
       { name: 'title', label: 'Title', required: true },
       { name: 'description', label: 'Description', multiline: true },
       { name: 'tags', label: 'Technologies (comma separated)' },
-      { name: 'image', label: 'Image URL', required: true },
+      { name: 'image', label: 'Project image', required: true, upload: true },
       { name: 'liveUrl', label: 'Live URL', type: 'url' },
       { name: 'repoUrl', label: 'Repository URL' },
       { name: 'featured', label: 'Featured project', checkbox: true },
@@ -37,7 +37,7 @@ const COLLECTIONS = [
     defaults: SKILLS,
     fields: [
       { name: 'name', label: 'Name', required: true },
-      { name: 'image', label: 'Image URL' },
+      { name: 'image', label: 'Skill image', upload: true },
     ],
   },
 ];
@@ -152,6 +152,11 @@ export default function Admin() {
     setBusy(true);
     setStatus({ type: '', message: '' });
     try {
+      const missingField = collection.fields.find(
+        ({ name, required }) => required && !form[name]?.trim()
+      );
+      if (missingField) throw new Error(`${missingField.label} is required.`);
+
       const payload = payloadFromForm(collection, form);
       const savedItem = editingId
         ? await portfolioApi.update(activeCollection, editingId, payload, secret)
@@ -170,6 +175,24 @@ export default function Admin() {
         message: `${collection.label} ${editingId ? 'updated' : 'created'}.`,
       });
       resetForm();
+    } catch (error) {
+      setStatus({ type: 'error', message: error.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleImageUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setBusy(true);
+    setStatus({ type: '', message: '' });
+    try {
+      const uploadedImage = await portfolioApi.uploadImage(file, secret);
+      setForm((current) => ({ ...current, image: uploadedImage.url }));
+      setStatus({ type: 'success', message: 'Image uploaded to Cloudinary.' });
     } catch (error) {
       setStatus({ type: 'error', message: error.message });
     } finally {
@@ -332,7 +355,7 @@ export default function Admin() {
           <form onSubmit={handleSubmit} className="h-fit rounded-2xl border border-white/10 bg-[#141414] p-6">
             <h2 className="mb-5 font-serif-display text-2xl">{editingId ? 'Edit' : 'Add'} {collection.singular}</h2>
             <div className="space-y-4">
-              {collection.fields.map(({ name, label, multiline, checkbox, required, type }) => (
+              {collection.fields.map(({ name, label, multiline, checkbox, required, type, upload }) => (
                 <label key={name} className={`block text-xs uppercase tracking-widest text-gray-400 ${checkbox ? 'flex items-center gap-3' : ''}`}>
                   {checkbox ? (
                     <>
@@ -342,7 +365,28 @@ export default function Admin() {
                   ) : (
                     <>
                       {label}
-                      {multiline ? (
+                      {upload ? (
+                        <div className="mt-2">
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                            disabled={busy}
+                            onChange={handleImageUpload}
+                            className="w-full rounded-lg border border-white/10 bg-black/30 p-3 text-sm normal-case tracking-normal text-gray-200 file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-semibold file:text-black"
+                          />
+                          <p className="mt-2 text-xs normal-case tracking-normal text-gray-500">
+                            JPG, PNG, WebP, or GIF; maximum 5 MB.
+                            {form.image ? ' Image ready to save.' : required ? ' Upload an image before saving.' : ''}
+                          </p>
+                          {form.image && (
+                            <img
+                              src={form.image}
+                              alt="Selected image preview"
+                              className="mt-3 h-28 w-40 rounded-lg border border-white/10 object-cover"
+                            />
+                          )}
+                        </div>
+                      ) : multiline ? (
                         <textarea
                           required={required}
                           rows={name === 'description' ? 4 : 3}

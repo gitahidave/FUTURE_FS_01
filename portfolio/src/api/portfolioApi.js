@@ -2,7 +2,9 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 async function request(path, options = {}, adminSecret) {
   const headers = { ...options.headers };
-  if (options.body) headers['Content-Type'] = 'application/json';
+  if (options.body && !(options.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json';
+  }
   if (adminSecret) headers['x-admin-secret'] = adminSecret;
 
   const response = await fetch(`${API_URL}${path}`, { ...options, headers });
@@ -47,4 +49,9 @@ export const portfolioApi = {
     }, secret),
   remove: (collection, id, secret) =>
     request(`/${collection}/${id}`, { method: 'DELETE' }, secret),
+  uploadImage: (file, secret) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return request('/uploads/images', { method: 'POST', body: formData }, secret);
+  },
 };
