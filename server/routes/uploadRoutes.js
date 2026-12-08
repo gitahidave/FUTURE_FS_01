@@ -33,18 +33,37 @@ router.post('/images', verifyAdmin, (req, res, next) => {
         return res.status(400).json({ message: 'Select an image to upload.' });
     }
 
-    const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } = process.env;
-    if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+    const { CLOUDINARY_URL, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } = process.env;
+    const hasCloudinaryUrl = Boolean(CLOUDINARY_URL);
+    const hasIndividualCredentials =
+        CLOUDINARY_CLOUD_NAME && CLOUDINARY_API_KEY && CLOUDINARY_API_SECRET;
+    if (!hasCloudinaryUrl && !hasIndividualCredentials) {
         return res.status(503).json({
-            message: 'Cloudinary is not configured. Set its cloud name, API key, and API secret on the server.',
+            message: 'Cloudinary is not configured. Set CLOUDINARY_URL or all three Cloudinary credential variables on the server.',
         });
     }
 
-    cloudinary.config({
-        cloud_name: CLOUDINARY_CLOUD_NAME,
-        api_key: CLOUDINARY_API_KEY,
-        api_secret: CLOUDINARY_API_SECRET,
-    });
+    try {
+        if (hasCloudinaryUrl) {
+            cloudinary.config(true);
+        } else {
+            cloudinary.config({
+                cloud_name: CLOUDINARY_CLOUD_NAME,
+                api_key: CLOUDINARY_API_KEY,
+                api_secret: CLOUDINARY_API_SECRET,
+            });
+        }
+
+        const config = cloudinary.config();
+        if (!config.cloud_name || !config.api_key || !config.api_secret) {
+            throw new Error('Cloudinary credentials are incomplete.');
+        }
+    } catch (error) {
+        console.error('Cloudinary configuration error:', error.message);
+        return res.status(503).json({
+            message: 'Cloudinary configuration is invalid. Check the server environment and restart the API.',
+        });
+    }
 
     try {
         const uploadedImage = await new Promise((resolve, reject) => {

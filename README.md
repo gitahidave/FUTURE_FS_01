@@ -2,8 +2,9 @@
 
 ## Run locally
 
-1. Set `MONGO_URI`, a long, unique `ADMIN_SECRET`, and `CLOUDINARY_CLOUD_NAME`,
-   `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in `server/.env`.
+1. Set `MONGO_URI`, a long, unique `ADMIN_SECRET`, and either `CLOUDINARY_URL`
+   or the three variables `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
+   `CLOUDINARY_API_SECRET` in `server/.env`.
 2. Start the API with `cd server && npm install && npm run dev`.
 3. Start the portfolio with `cd portfolio && npm install && npm run dev`.
 
