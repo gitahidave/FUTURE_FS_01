@@ -1,4 +1,5 @@
 import { SKILLS } from '../data/portfolioData';
+import { usePortfolioCollection } from '../hooks/usePortfolioCollection';
 import { useFadeUp } from '../hooks/useFadeUp';
 
 function SkillCard({ skill, index }) {
@@ -24,6 +25,7 @@ function SkillCard({ skill, index }) {
 
 export default function Skills() {
   const { ref: titleRef, className: titleFadeClass } = useFadeUp();
+  const skills = usePortfolioCollection('skills', SKILLS);
 
   return (
     <section
@@ -40,7 +42,7 @@ export default function Skills() {
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {SKILLS.map((skill, index) => (
+          {skills.map((skill, index) => (
             <SkillCard key={skill.name} skill={skill} index={index} />
           ))}
         </div>

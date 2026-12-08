@@ -3,6 +3,9 @@ import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
 import projectRoutes from './routes/projectRoutes.js';
+import experienceRoutes from './routes/experienceRoutes.js';
+import skillRoutes from './routes/skillRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 
 const app = express();
@@ -22,6 +25,9 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/projects', projectRoutes);
+app.use('/api/experience', experienceRoutes);
+app.use('/api/skills', skillRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/contact', contactRoutes);
 
 app.listen(PORT, () => {

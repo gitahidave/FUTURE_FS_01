@@ -1,4 +1,5 @@
 import { EXPERIENCES } from '../data/portfolioData';
+import { usePortfolioCollection } from '../hooks/usePortfolioCollection';
 import { useFadeUp } from '../hooks/useFadeUp';
 
 function ExperienceRow({ item, index }) {
@@ -19,12 +20,12 @@ function ExperienceRow({ item, index }) {
         </h3>
         <p
           className={`text-gray-400 leading-relaxed ${
-            item.highlights.length > 0 ? 'mb-6' : ''
+            item.highlights?.length > 0 ? 'mb-6' : ''
           }`}
         >
           {item.description}
         </p>
-        {item.highlights.length > 0 && (
+        {item.highlights?.length > 0 && (
           <ul className="space-y-3 text-sm text-gray-500">
             {item.highlights.map((highlight, idx) => (
               <li key={idx} className="flex items-start gap-3">
@@ -41,6 +42,7 @@ function ExperienceRow({ item, index }) {
 
 export default function Experience() {
   const { ref: titleRef, className: titleFadeClass } = useFadeUp();
+  const experiences = usePortfolioCollection('experience', EXPERIENCES);
 
   return (
     <section id="experience" className="py-32 px-8 border-t border-white/10">
@@ -54,7 +56,7 @@ export default function Experience() {
         </h2>
 
         <div className="flex flex-col">
-          {EXPERIENCES.map((item, index) => (
+          {experiences.map((item, index) => (
             <ExperienceRow key={item._id || item.id} item={item} index={index} />
           ))}
         </div>

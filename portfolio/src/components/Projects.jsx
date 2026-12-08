@@ -1,4 +1,5 @@
 import { PROJECTS } from '../data/portfolioData';
+import { usePortfolioCollection } from '../hooks/usePortfolioCollection';
 import { useFadeUp } from '../hooks/useFadeUp';
 
 function ProjectCard({ project }) {
@@ -26,6 +27,7 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   const { ref: titleFadeRef, className: titleFadeClassName } = useFadeUp();
+  const projects = usePortfolioCollection('projects', PROJECTS);
 
   return (
     <section id="projects" className="py-32 px-8 border-t border-white/10">
@@ -38,7 +40,7 @@ export default function Projects() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project._id || project.id} project={project} />
           ))}
         </div>
