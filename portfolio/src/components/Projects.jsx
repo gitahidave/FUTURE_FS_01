@@ -2,13 +2,44 @@ import { PROJECTS } from '../data/portfolioData';
 import { usePortfolioCollection } from '../hooks/usePortfolioCollection';
 import { useFadeUp } from '../hooks/useFadeUp';
 
+function getSafeLiveUrl(value) {
+  if (!value?.trim()) return '';
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(value, window.location.href);
+  } catch (error) {
+    console.error('Ignoring invalid project live URL:', error);
+    return '';
+  }
+
+  if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+    console.error(`Ignoring project live URL with unsupported protocol: ${parsedUrl.protocol}`);
+    return '';
+  }
+
+  return parsedUrl.href;
+}
+
 function ProjectCard({ project }) {
   const { ref: fadeRef, className: fadeClassName } = useFadeUp();
+  const liveUrl = getSafeLiveUrl(project.liveUrl);
+  const Card = liveUrl ? 'a' : 'article';
 
   return (
-    <div
+    <Card
       ref={fadeRef}
-      className={`${fadeClassName} group bg-[#141414] border border-white/5 rounded-2xl overflow-hidden hover:border-accent-dark/50 transition-all duration-500`}
+      {...(liveUrl
+        ? {
+            href: liveUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            'aria-label': `Open ${project.title} live website in a new tab`,
+          }
+        : {})}
+      className={`${fadeClassName} group bg-[#141414] border border-white/5 rounded-2xl overflow-hidden hover:border-accent-dark/50 transition-all duration-500 ${
+        liveUrl ? 'cursor-pointer' : ''
+      }`}
     >
       <img
         src={project.image}
@@ -21,7 +52,7 @@ function ProjectCard({ project }) {
           {Array.isArray(project.tags) ? project.tags.join(' • ') : project.tags}
         </p>
       </div>
-    </div>
+    </Card>
   );
 }
 

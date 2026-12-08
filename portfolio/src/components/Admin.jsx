@@ -13,7 +13,7 @@ const COLLECTIONS = [
       { name: 'description', label: 'Description', multiline: true },
       { name: 'tags', label: 'Technologies (comma separated)' },
       { name: 'image', label: 'Image URL', required: true },
-      { name: 'liveUrl', label: 'Live URL' },
+      { name: 'liveUrl', label: 'Live URL', type: 'url' },
       { name: 'repoUrl', label: 'Repository URL' },
       { name: 'featured', label: 'Featured project', checkbox: true },
     ],
@@ -332,7 +332,7 @@ export default function Admin() {
           <form onSubmit={handleSubmit} className="h-fit rounded-2xl border border-white/10 bg-[#141414] p-6">
             <h2 className="mb-5 font-serif-display text-2xl">{editingId ? 'Edit' : 'Add'} {collection.singular}</h2>
             <div className="space-y-4">
-              {collection.fields.map(({ name, label, multiline, checkbox, required }) => (
+              {collection.fields.map(({ name, label, multiline, checkbox, required, type }) => (
                 <label key={name} className={`block text-xs uppercase tracking-widest text-gray-400 ${checkbox ? 'flex items-center gap-3' : ''}`}>
                   {checkbox ? (
                     <>
@@ -353,7 +353,7 @@ export default function Admin() {
                       ) : (
                         <input
                           required={required}
-                          type="text"
+                          type={type || 'text'}
                           value={form[name]}
                           onChange={(event) => setForm((current) => ({ ...current, [name]: event.target.value }))}
                           className="mt-2 w-full rounded-lg border border-white/10 bg-black/30 p-3 text-sm normal-case tracking-normal text-gray-200 outline-none focus:border-accent-dark"
